@@ -1,0 +1,89 @@
+/* The two hands are positioned at the tips of the painted index fingers.
+   The wrist-to-tip distances in the files are 654 and 1074 pixels. */
+#meeting{--sceneSize:min(100vw,119svh);height:calc(var(--sceneSize) * .75 + 25svh);position:relative;scroll-margin-top:max(0px,calc(50svh - var(--sceneSize) * .375))}
+.encounter{position:sticky;top:max(0px,calc(50svh - var(--sceneSize) * .375));height:calc(var(--sceneSize)*.75);overflow:clip;display:grid;place-items:center}
+.reach{width:var(--sceneSize);height:100%;position:relative}
+.gesture{position:absolute;left:50%;top:52%;pointer-events:none;user-select:none;filter:drop-shadow(0 5px 5px #944a2021)}
+.gesture img,.gesture svg{width:100%;height:auto;display:block}
+.left-hand{width:66%;transform-origin:78.9% 53.3%;transform:translate(-79.55%, -53.3%)}
+.right-hand{width:57.15%;transform-origin:4.8% 35%;transform:translate(-4%, -35%) rotate(-7deg)}
+.meeting-point,.glint{position:absolute;left:50%;top:52%;pointer-events:none}
+.glint{border-radius:50%;width:55%;aspect-ratio:1;translate:-50% -50%;background:radial-gradient(closest-side,#fffdea 2%,#ffdb8699 19%,#f9bb692b 51%,transparent)}
+.meeting-point{height:4%;aspect-ratio:1;translate:-50% -50%;background:radial-gradient(closest-side,#fff 10%,#fffacbc9 27%,#ffce6480 63%,transparent);mix-blend-mode:screen}
+@media(min-aspect-ratio:119/100){
+ .left-hand{mask-image:linear-gradient(90deg,transparent 2%,#000 19%)}
+ .right-hand{mask-image:linear-gradient(270deg,transparent 2%,#000 19%)}
+}
+@media(max-aspect-ratio:1/1){
+ #meeting{height:calc(var(--sceneSize)*.88 + 26svh)}
+ .encounter{height:calc(var(--sceneSize)*.88);top:calc(50svh - var(--sceneSize)*.44)}
+}
+@media(max-height:750px){nav{gap:3px}nav a{font-size:1.44rem;line-height:1.4}dialog{padding:18px}}
+.bouquet{width:min(91%,615px);position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);z-index:2;aspect-ratio:5.5}
+.bouquet .trim{position:absolute;width:100%;top:50%;bottom:auto;transform:translate(-50%,-50%)}
+.bloom{display:grid;place-items:center;position:absolute;top:50%;transform:translate(-50%,-50%);width:16.5%;min-height:44px;min-width:44px;filter:drop-shadow(1px 3px 2px #561c0933);border-radius:50%}
+.bloom canvas{display:block;width:100%;height:auto;pointer-events:none}
+.bloom:nth-of-type(1),.bloom:nth-of-type(5){width:10%;top:55%}
+.bloom:nth-of-type(2),.bloom:nth-of-type(4){width:12.5%;top:44%}
+.bloom:disabled{cursor:default}
+.bloom:active{filter:drop-shadow(0px 1px 5px #c17a2c9c)}
+/* Rose petals fall in separate depths, leaving the centre clear for type. */
+.drift,.bursts{position:fixed;inset:0;z-index:6;overflow:hidden;pointer-events:none;contain:strict}
+.drift>i{position:absolute;top:-6%;animation:drift var(--speed) var(--lag) linear infinite}
+.drift b,.bursts b{display:block;position:absolute;aspect-ratio:.8;border-radius:85% 16% 76% 28%/64% 29% 82% 40%;background:radial-gradient(ellipse at 3% 69%,#fff1c9 0%,#fbd0a9 20%,#e68272 60%,#a84152 100%);box-shadow:inset 1px 0 2px #ffedba9c,1px 2px 3px #80321726}
+.drift b{width:var(--w);animation:turn var(--flip) var(--lag) ease-in-out infinite alternate}
+.drift>i:nth-child(3n) b,.bursts b:nth-child(3n){background:radial-gradient(ellipse at 80% 90%,#ffda88,#fff8df 45%,#dfa465)}
+.drift>i:nth-child(4n) b{background:linear-gradient(35deg,#b53645,#f2908c 73%,#ffd3b7)}
+.bursts b{width:12px}
+.drift>i:nth-child(n+15){opacity:.48}
+@keyframes drift{0%{transform:translate3d(0,0,0)}30%{transform:translate3d(var(--sway),34lvh,0)}68%{transform:translate3d(calc(-.4 * var(--sway)),77lvh,0)}100%{transform:translate3d(var(--sway),116lvh,0)}}
+@keyframes turn{0%{transform:rotate(-80deg) rotateX(15deg) rotateY(-25deg)}56%{transform:rotate(85deg) rotateX(70deg) rotateY(48deg)}100%{transform:rotate(264deg) rotateX(185deg) rotateY(-40deg)}}
+@media(max-width:680px){.drift>i:nth-child(n+13){display:none}}
+@media(prefers-reduced-motion:reduce){
+ .drift,.bursts{display:none}
+ #meeting{height:calc(var(--sceneSize)*.88)}
+ .encounter{position:relative;top:0}
+}
+/* The sky and scenery share one scroll position, and sit between two
+   constant colours at the top and bottom so there are no hard cuts. */
+#venue{padding-bottom:30px}
+main{background:linear-gradient(#f6e5cc44,transparent 20%,#f7d1c033 45%,transparent 70%)}
+#dusk{height:129svh;position:relative;--night:0;--amber:0;--teal:#0b3336;background:linear-gradient(transparent 0%,#fbe0bd 24%,#d7987b 53%,#384247 76%,var(--teal) 97%)}
+#dusk:before,#dusk:after{content:'';position:absolute;inset:0;pointer-events:none}
+#dusk:before{background:linear-gradient(transparent 0%,#fce0bf 23%,#ecad88 60%,transparent 97%);opacity:calc(1 - var(--night))}
+#dusk:after{background:linear-gradient(transparent 1%,#0b3336 27%,#052d31 78%,#0b3336 97%);opacity:var(--night)}
+.horizon{height:80svh;mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);position:sticky;top:10svh;z-index:1;overflow:clip;display:grid;place-items:center;isolation:isolate}
+.horizon:before{mask-image:linear-gradient(transparent,#000 14%,#000 81%,transparent);content:'';position:absolute;inset:0;background:radial-gradient(ellipse 79% 49% at 46% 48%,#ff985c,#fb9d674f 68%,transparent);opacity:var(--amber)}
+.panorama{position:absolute;aspect-ratio:2;width:max(100vw,min(101svh,201vw));height:auto;mask-image:linear-gradient(transparent,#000 21%,#000 84%,transparent);pointer-events:none}
+.panorama img,.sunset,.stars,.ripples{width:100%;height:100%;position:absolute;inset:0}
+.panorama .evening,.stars{opacity:var(--night)}
+.sunset{mask-image:linear-gradient(transparent,#000 25%,#000 65%,transparent);opacity:var(--amber);background:linear-gradient(#d77561a8 0%,#ff913be0 37%,#ea5c242e 50%,#fd6a3938 86%,transparent);mix-blend-mode:hard-light}
+.sun,.moon{position:absolute;left:41%;top:9%;border-radius:50%;width:5.2%;aspect-ratio:1;background:radial-gradient(circle at 54% 35%,#fffde2,#fff4ac 62%,#ffab50);box-shadow:0 0 12px #fff7c4,0 0 35px 13px #ffb64cb3,0 0 65px 34px #ffbd5869}
+.moon{width:3.8%;left:58%;top:15%;background:radial-gradient(circle at 30% 64%,#fffceb,#e0dac5);box-shadow:0 0 18px 5px #f2f7ce61,0 0 42px 24px #c3e9f32e}
+.moon:before,.sun:before{content:'';position:absolute;inset:0;border-radius:50%;background-image:url(art/linen.svg)}
+.stars i,.ripples i{position:absolute;border-radius:100%;background:#fff6c9;box-shadow:0 0 5px 1px #f9c96f8a;animation:twinkle 2.5s ease-in-out infinite alternate}
+.stars i{width:2px;height:2px}
+.ripples i{height:1.7px;width:1.3%;animation-name:shimmer;animation-duration:1.6s}
+@keyframes twinkle{from{opacity:.1}to{opacity:.95}}
+@keyframes shimmer{0%{opacity:.12;transform:scaleX(.15)}100%{opacity:.86;transform:scaleX(1.35)}}
+.water-ring{position:absolute;pointer-events:none;width:150px;height:42px;border:2px solid #ffebbc;border-radius:50%;box-shadow:0 0 10px #f2bc7d6e;translate:-50% -50%}
+.drift{mask-image:linear-gradient(90deg,#000,#000 8%,#0006 21%,#0004 39%,#0004 61%,#0006 79%,#000 92%,#000)}
+#dusk.asleep i,.drift.asleep *{animation-play-state:paused}
+.evening-page{background:#0b3336;color:#fff1dc;position:relative}
+.evening-page:before{content:"";position:absolute;inset:0;background:url(art/linen.svg);mask-image:linear-gradient(transparent,#000 140px);pointer-events:none}
+#rsvp{padding-top:12px;padding-bottom:44px}
+#rsvp .label,#rsvp .textlink{color:#edd29d}
+#rsvp label span{opacity:.88}
+#rsvp input:not([type=radio],[type=checkbox]),#rsvp textarea,#rsvp .choices label,#replyText{color:#143b37;background:#fcf2df;border-color:#ecc48f}
+#rsvp .choices label:has(:checked){background:#f7d396;border-color:#ffc978}
+#rsvp :focus-visible{outline-color:#ffdc9c}
+#wishes:before{opacity:1}
+@media(min-aspect-ratio:8/5){.panorama{width:100%;aspect-ratio:2.25}.horizon{height:92svh;top:4svh}}
+@media(min-aspect-ratio:2/1){.panorama{width:193svh;mask-image:radial-gradient(ellipse 51% 54%,#000 72%,transparent)}}
+@media(prefers-reduced-motion:reduce){
+ #dusk{height:min(70svh,110vw);background:linear-gradient(transparent,#ffc08f 28%,#354248 78%,#0b3336 99%)}
+ .horizon{height:100%;top:0;position:relative}
+ #dusk:after,#dusk:before{display:none}
+ .evening{mask-image:linear-gradient(110deg,transparent 18%,#000 83%)}
+ .panorama .evening{opacity:1}
+}

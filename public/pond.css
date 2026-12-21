@@ -1,0 +1,90 @@
+#wishes .lake{mask-image:linear-gradient(transparent,black 19%,black 70%,transparent)}
+#wishes{background:radial-gradient(ellipse at 50% 56%,#285149,transparent 60%),linear-gradient(#0b3336,#031325)}
+#pond{background:linear-gradient(#031325,#040f1f 45%,#042029 86%,#031720);color:#ffecca;padding:68px 0 0;overflow:clip}
+#pondTitle{font:normal clamp(2.85rem,11vw,4.4rem)/1.22 var(--serif);letter-spacing:0;color:#ffe1a6}
+.pondHelp{margin:7px auto 26px;color:#fff2da;font-size:clamp(1.05rem,4.4vw,1.28rem)}
+.dock{position:relative;z-index:2;margin:auto;width:min(84%,405px);perspective:850px}
+.notepaper{width:100%;margin:0;padding:22px 21px 24px;background:linear-gradient(102deg,#e5bf7a33,transparent 36%,#e4bd7222),url(art/linen.svg),#fff5dc;color:#562e20;outline:1px solid #c7995488;outline-offset:-8px;box-shadow:0 12px 32px #0006;text-align:center}
+.notepaper>span,#openNote h3{display:block;font:normal clamp(1.77rem,7.4vw,2.18rem)/1.32 var(--script)}
+#paper{transform:rotate(-2deg);transition:transform .3s;position:relative}
+#paper:after{content:'';position:absolute;bottom:0;right:0;border-style:solid;border-width:25px 25px 0 0;border-color:#e1b87a #041222 transparent transparent;filter:drop-shadow(-3px -2px 2px #602e171c)}
+#paper:active{transform:rotate(0) scale(.97)}
+#paper i{display:block;color:#77502a;font-size:1.14rem;margin-top:9px}
+#paper .lotus,#openNote .lotus{color:#aa6e32;width:46px;height:31px;margin:0 auto 6px}
+#letterForm{gap:10px}
+#letterForm textarea,#letterForm input{margin:0;border:0;border-radius:0;border-bottom:1px solid #b88c4d;background:transparent;padding:7px 4px;outline-offset:1px}
+#letterForm textarea{font:1.22rem/1.32 var(--serif);resize:none}
+#letterForm small{font:.88rem/1.3 var(--serif);color:#634022}
+#letterForm div{display:flex;justify-content:center;gap:25px}
+#cancelWish{font:1rem var(--serif)}
+#floatWish{min-height:44px;padding:9px 25px}
+#pond button:disabled{opacity:.55}
+#wishError:empty{display:none}
+#wishError:not(:empty){color:#9f2037}
+#pondInfo{margin:28px 8px 0;min-height:1.6em;font:italic 1.1rem/1.45 var(--serif);position:relative;z-index:1}
+.water{width:min(100%,580px);margin:0 auto;position:relative;aspect-ratio:2/3;background:#031423;mask-image:linear-gradient(transparent,black 18%)}
+@media(min-width:581px){.water{mask-image:linear-gradient(transparent,black 18%),linear-gradient(90deg,transparent,black 8%,black 92%,transparent);mask-composite:intersect}}
+#fleet,.shimmers{position:absolute;inset:0}
+.shimmers{pointer-events:none}
+.shimmers i{position:absolute;background:#fff3b3;width:3px;height:3px;border-radius:50%;box-shadow:0 0 5px 1px #ffd55e,0 0 14px 3px #ffa82f77;animation:glowFly 4s ease-in-out infinite alternate}
+@keyframes glowFly{from{translate:-4px 0;opacity:.12}to{translate:6px -12px;opacity:1}}
+.vessel{position:absolute;width:19%;height:10%;min-height:44px;translate:-50% -50%;will-change:transform}
+.vessel .hull,.origami .hull{width:100%;height:auto;display:block;stroke:none;filter:drop-shadow(1px 4px 3px #0006)}
+.vessel.blank{width:14%;opacity:.72}
+.vessel:active .hull{scale:1.1}
+#pond .textlink,#retryPond{margin-top:23px;position:relative;color:#f7d9a4}
+.tides{display:flex;gap:13px;align-items:center;justify-content:center;font: .94rem var(--serif)}
+.tides button,#retryPond{min-height:44px}
+#openNote{max-height:85svh;padding:40px 30px 28px;color:#602e1d;overflow-wrap:anywhere}
+#shutNote{position:absolute;right:12px;top:10px;font:1.8rem var(--serif);width:44px;height:44px}
+#noteBody{margin:17px 0 12px;white-space:pre-wrap;font-size:1.25rem}
+#signature{font-style:italic;color:#86602b}
+#nextWish{margin-top:18px}
+.origami{position:absolute;inset:0;z-index:5;pointer-events:none;perspective:750px}
+.origami i{position:absolute;inset:0;display:block;background:#fff2d6 url(art/linen.svg);backface-visibility:visible}
+.origami i:nth-child(2){background-color:#f4d391;clip-path:polygon(0 0,50% 0,0 100%);transform-origin:25% 50%}
+.origami i:nth-child(3){background-color:#efd19e;clip-path:polygon(100% 0,50% 0,100% 100%);transform-origin:75% 50%}
+.origami .hull{position:absolute;inset:0;margin:auto}
+@media(max-height:860px){#contents nav{gap:0}#contents nav a{font-size:1.28rem;min-height:42px;line-height:1.15}}
+#livingPond{position:absolute;inset:0;width:100%;height:100%}#fleet{pointer-events:none}.vessel{pointer-events:auto}
+.dock{scroll-margin-top:80px}
+.origami>span{position:absolute;inset:15% 12%;color:#62361c;overflow:hidden;text-align:center;font:italic 1.1rem/1.4 var(--serif);overflow-wrap:anywhere}
+#paper{clip-path:polygon(0 0,100% 0,100% calc(100% - 25px),calc(100% - 25px) 100%,0 100%)}
+#paper:focus-visible{outline:2px solid #9c642a;outline-offset:-5px}
+#openNote{width:100%;height:100%;max-width:none;max-height:none;background:transparent;border:0;box-shadow:none;padding:0;overflow:hidden;animation:none;position:fixed;inset:0;margin:0}
+#openNote[open]{display:grid;place-items:center}
+#openNote::backdrop{background:#02162599;backdrop-filter:blur(2px);transition:background .34s}
+#openNote.folding::backdrop{background:#02162533;backdrop-filter:none}
+#openNote .notepaper{max-height:85dvh;overflow:auto;position:relative;width:min(86vw,396px);overscroll-behavior:contain}
+#wishLetter{padding:46px 28px 37px}
+#wishLetter:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 48%,#ab723310 49.8%,#fff8 50%,transparent 52%),linear-gradient(transparent 48%,#af883414 49.8%,#fff6 50%,transparent 52%)}
+#openNote.folding .notepaper{pointer-events:none}
+.foldShape{position:absolute;top:0;left:0;width:100%;height:100%;stroke:none;overflow:visible;pointer-events:none;filter:drop-shadow(0 9px 13px #0005)}
+.foldShape polygon{stroke-width:.7;stroke-linejoin:round}
+.vessel.away,.vessel.away .hull{animation-play-state:paused;opacity:0}
+.vessel .hull{filter:drop-shadow(0px 2px 2px #0009) drop-shadow(0 3px 5px #ffab3933)}
+.vessel.blank{opacity:.89}
+.water{background:#031626}
+#pond{background:linear-gradient(#031325,#040f1f 45%,#031923 85%,#031720)}
+.water{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.water .vessel .hull{pointer-events:none}
+
+#pond{padding-top:calc(98px + env(safe-area-inset-top))}
+#pondTitle{line-height:1.4;font-size:clamp(2rem,9.6vw,3.85rem)}
+.pondHelp{max-width:23em;width:86%;margin:7px auto 9px;line-height:1.38;text-wrap:balance}
+.pondPrivacy{font: .95rem/1.4 var(--serif);color:#e7cfaa;margin:0 auto 23px;width:90%}
+#letterForm .anon{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;font:1rem var(--serif);cursor:pointer}
+#letterForm #anonymousWish{appearance:auto;width:19px;height:19px;accent-color:#184941}
+#letterForm #wishFrom[hidden]{display:none}
+#pondInfo{max-width:24em;margin:25px auto 0;width:87%;text-wrap:balance;color:#fff0cd;pointer-events:none}
+.pondEnd{position:relative;width:min(100%,580px);margin:-32px auto 0}
+.water .vessel{display:grid;place-items:center;padding:0;width:20%;height:10%;overflow:visible}
+.water .vessel.blank{width:16%;opacity:1}
+.vessel .hull{filter:drop-shadow(0 2px 1px #041625) drop-shadow(0 0 6px #ffb62a) drop-shadow(0 0 11px #ffd25c88)}
+.blank .hull{filter:drop-shadow(0 3px 2px #00172499)}
+.readingPond :is(#music,#menu):not(:focus-visible){translate:0 calc(-100% - 50px - env(safe-area-inset-top));pointer-events:none}
+
+#pondInfo:empty{display:none}
+.tides,#retryPond{position:relative;z-index:1}
+.toCover{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;position:absolute;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:2;color:#ffdfa3;border:1px solid #d9ae6b;background:radial-gradient(circle at 30% 15%,#28504c,#071e29 75%);box-shadow:inset 0 0 0 3px #092633,inset 0 0 0 4px #c8a26554,0 4px 14px #0004;transition:transform .25s}
+.toCover svg{width:20px;height:20px}
+.toCover:is(:focus-visible,:hover){transform:translateY(-3px)}

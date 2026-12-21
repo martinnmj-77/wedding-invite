@@ -1,0 +1,23 @@
+/* Retain the invitation's original spacing and controls. */
+body,h2,h3,summary,details p,form label,legend,input,textarea,.times a span:last-child,.royal .timing,.zone{font-weight:500}
+.label,.when,.btn,.textlink,.small,.clock small,#currentFest,#cancelWish,.tides button,#retryPond,#cover .titles .label,#cover .when span{
+ font-family:var(--label);font-weight:400
+}
+.times,.times a span:last-child,.royal .timing,.zone,.clock,.dates time{font-variant-numeric:lining-nums tabular-nums}
+#rsvp .btn svg{color:#875921}
+#letterForm input:not([type=checkbox]),#letterForm textarea{font-size:1rem}
+@media(max-width:400px){
+ .royal .textlink{font-size:clamp(.76rem,3.55vw,.88rem);padding-inline:5px}
+ #cover .dates time{font-size:clamp(1rem,4.85vw,1.18rem)}
+ #shareInvite .btn{padding-inline:10px}
+}
+
+/* The main titles echo the cover lettering. */
+#invitation .letter h2,#events h2,#venue h2,#rsvp h2,#pondTitle,.royal h3{
+ font:400 clamp(2rem,11.5vw,4.55rem)/1.28 var(--script);
+ letter-spacing:normal;text-wrap:balance
+}
+#invitation .letter h2{font-size:clamp(2.2rem,12.2vw,4.25rem)}
+#invitation .letter h2 em{line-height:1}
+.royal h3{font-size:clamp(2.65rem,13.2vw,4rem);line-height:1.18;margin:3px 0 8px}
+#pondTitle{line-height:1.4}
