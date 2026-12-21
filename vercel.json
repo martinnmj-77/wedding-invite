@@ -1,0 +1,23 @@
+{
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "node scripts/vercel-static.mjs",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/api/rsvp",
+      "destination": "https://aarohi-kabir-gulbagh-2027.huedlife-6309.chatgpt.site/api/rsvp"
+    },
+    {
+      "source": "/api/boats",
+      "destination": "https://aarohi-kabir-gulbagh-2027.huedlife-6309.chatgpt.site/api/boats"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/host",
+      "destination": "https://aarohi-kabir-gulbagh-2027.huedlife-6309.chatgpt.site/host",
+      "permanent": false
+    }
+  ]
+}
