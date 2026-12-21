@@ -15,7 +15,7 @@
  cover.src='turn/60.webp';
  // Suspended chameli. Project the curled petal surfaces from the camera's
  // current bearing, then soften each bloom according to its distance.
- const buds=[],N=128,S=88,half=S/2;
+ const buds=[],N=80,S=72,half=S/2;
  const {sin,cos,PI}=Math;
  let lastAngle;
  const layer=document.createElement('div');layer.className='chameli';layer.setAttribute('aria-hidden','true');stage.append(layer);
@@ -53,7 +53,7 @@
      if(!alpha||x< -size||x>1+size){style.visibility='hidden';continue}
      style.visibility='visible';style.opacity=alpha*(b.radius>.68?.94:1);
      const yaw=b.yaw-Math.atan2(sin(view),cos(view)-b.radius)*.79;
-     if(b.last===undefined||Math.abs(yaw-b.last)>.023){bloom(b,yaw);b.last=yaw}
+     if(b.last===undefined||Math.abs(yaw-b.last)>.19){bloom(b,yaw);b.last=yaw}
      style.transform='translate3d('+((x-.5)*100)+'%, '+((y-.5)*177.77778)+'%,0) rotate('+(b.roll+sin(view)*.42)+'rad) scale('+(size*S/57)+')';
    }
  }
@@ -122,7 +122,7 @@
  const pin=section.querySelector('.turnStage'),wind=section.querySelector('.roseWind');
  const clamp=x=>Math.max(0,Math.min(1,x));
  const ease=x=>{const t=clamp(x);return t*t*(3-2*t)};
- for(let i=0;i<16;i++){
+ for(let i=0;i<6;i++){
    const petal=document.createElement('i');
    petal.style.cssText='left:'+(i*37%99)+'%;top:'+(i*61%96)+'%;--size:'+(7+i%6*2)+'px;--delay:-'+(i*.89)+'s;--fall:'+(6+i%7)+'s';
    wind.append(petal);
@@ -139,20 +139,20 @@
  function mode(){
    if(reduced.matches){still();return}
    canvas.tabIndex=0;canvas.setAttribute('role','slider');
-   canvas.setAttribute('aria-label','Rotate around the couple by scrolling, swiping sideways or using the arrow keys');
+   canvas.setAttribute('aria-label','Rotate around the couple by swiping sideways or using the arrow keys');
    canvas.setAttribute('aria-valuemin',1);canvas.setAttribute('aria-valuemax',count);
    canvas.setAttribute('aria-valuenow',wrap(shown-mid)+1);
    schedule()
  }
  function compose(rect){
    const h=pin.offsetHeight,travel=Math.max(1,rect.height-h);
-   const p=clamp(-rect.top/travel),entry=ease((.76-rect.top/h)/.74);
-   const reveal=ease((.025-rect.top/h)/.27);
+   const p=0,entry=ease((.9-rect.top/h)/.6);
+   const reveal=ease((.9-rect.top/h)/.65);
    const warmth=entry*(1-ease((p-.82)/.23));
    pin.style.setProperty('--light',warmth);
    pin.style.setProperty('--resolve',reveal);
    wind.style.transform='translate3d('+(-rect.top*.035)+'px,'+(rect.top*.18)+'px,0) rotate('+(-rect.top*.005)+'deg)';
-   if(p>.055)pin.classList.add('turned');
+   
    return p
  }
  function paint(i,img){
@@ -188,7 +188,7 @@
  const failed=new Set();
  function pump(){
    for(const k of order.slice(0,limit)){
-     if(busy>=3)break;
+     if(busy>=2)break;
      if(!packs.has(k))fetchPack(k);
    }
  }
@@ -258,13 +258,14 @@
      measure=false;
      const rect=section.getBoundingClientRect(),vh=innerHeight;
      const progress=rect.bottom>=0&&rect.top<=vh?compose(rect):rect.top>0?0:1;
-     rotation=count*progress;
+     rotation=0;
      if(drag?.active)offset=target-rotation;
      else target=offset+rotation;
      active=rect.bottom>=-vh*.4&&rect.top<=vh*1.4;
      const sealed=document.documentElement.classList.contains("sealed");
-     limit=sealed?0:active?(engaged||!saveData?16:4):(rect.bottom>=0&&rect.top<=vh*2.15?(saveData?1:3):0);
-     if(limit)startBuds();
+     limit=sealed?0:active?(engaged?16:4):(rect.bottom>=0&&rect.top<=vh*2.15?(saveData?1:3):0);
+     if(active&&!sealed)startBuds();
+     pin.classList.toggle('asleep',!active);
      loading();
      pump();
      if(!active){
@@ -275,7 +276,7 @@
    const dt=lastTime?Math.min(48,now-lastTime):16;
    lastTime=now;
    const gap=target-position;
-   const delta=gap*(1-Math.exp(-dt/(drag?.active?24:43)));
+   const delta=gap*(1-Math.exp(-dt/(drag?.active?12:24)));
    if(Math.abs(gap)<.28||reduced.matches){position=target;lastTime=0;speed=1}
    else{
      direction=Math.sign(gap);speed=Math.abs(delta);
@@ -295,7 +296,7 @@
  canvas.addEventListener('pointerdown',e=>{
    if(reduced.matches)return;
    if(!e.isPrimary||drag||e.button!==0)return;
-   prepare();canvas.setPointerCapture(e.pointerId);
+   canvas.setPointerCapture(e.pointerId);
    drag={id:e.pointerId,start:target,x:e.clientX,y:e.clientY,w:canvas.clientWidth};
  });
  canvas.addEventListener('pointermove',e=>{
@@ -305,7 +306,7 @@
    if(!drag.active){
      if(Math.max(Math.abs(dx),Math.abs(dy))<5)return;
      if(Math.abs(dy)>Math.abs(dx)){drag=null;return}
-     drag.active=true;
+     drag.active=true;prepare();
    }
    set(drag.start-dx/drag.w*136);
  });
