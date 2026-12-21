@@ -1,14 +1,14 @@
-#meeting{position:relative;padding:0;height:290svh;scroll-margin:0;--photo:min(90vw,48svh);--sceneSize:min(100vw,84svh)}
+#meeting{position:relative;padding:0;height:auto;scroll-margin:0;--photo:min(90vw,48svh);--sceneSize:min(100vw,84svh)}
 #moment{position:absolute;top:25svh;scroll-margin:0}
-.turnStage{height:100svh;position:sticky;top:0;display:grid;place-items:center;isolation:isolate;overflow:clip;--resolve:0;--light:0}
+.turnStage{height:100svh;position:relative;display:grid;place-items:center;isolation:isolate;overflow:clip;--resolve:0;--light:0}
 .roseLight,.roseWind{position:absolute;pointer-events:none;inset:0}
 .roseLight{background:radial-gradient(ellipse closest-side,#b95746aa,#e9aa7c60 72%,transparent 150%);opacity:var(--light);mask-image:linear-gradient(transparent,#000 20% 81%,transparent)}
 .jharokha{position:relative;width:var(--photo);aspect-ratio:9/16;transform:scale(calc(.93 + .07 * var(--resolve)));translate:0 -1svh}
 .jharokha .orbit{opacity:calc(.16 + .84 * var(--resolve));position:absolute;inset:0;border-radius:50% 50% 0 0 / 28.125% 28.125% 0 0;overflow:hidden;mask-image:linear-gradient(#0008,#000 14% 75%,#000b 85%,transparent 99%)}
 .orbit:after{content:"";pointer-events:none;position:absolute;inset:0;background:radial-gradient(ellipse at 50% 43%,transparent 38%,#6d321834 74%,#fce7c88a),url(art/linen.svg);z-index:2}
-.jharokha #turn{width:100%;mask:none;filter:saturate(.82) sepia(.09) contrast(.96) blur(calc(3px - 3px * var(--resolve)))}
+.jharokha #turn{width:100%;mask:none;filter:saturate(.82) sepia(.09) contrast(.96)}
 .jharokha .haze{display:none}
-.jharokha .chameli{opacity:calc(.55 * var(--resolve))}
+.jharokha .chameli{opacity:calc(.4 * var(--resolve))}
 .goldTrim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mask-image:linear-gradient(black 72%,transparent 96%);filter:drop-shadow(0 1px 1px #5329097a)}
 .crest{position:absolute;width:14%;height:5%;top:-4.3%;left:43%;stroke:#995e21;fill:#fff0ce;pointer-events:none}
 #meeting .encounter{position:absolute;inset:0;pointer-events:none;height:auto;opacity:calc(1 - var(--resolve))}
@@ -29,3 +29,5 @@
  #meeting .encounter,.turnCue,.roseWind,.chameli{display:none}
  .jharokha #turn{cursor:auto;touch-action:auto}
 }
+
+.turnCue{opacity:.55;font-size:1rem}.turned .turnCue{opacity:0}.turnStage.asleep .roseWind i{animation-play-state:paused}
