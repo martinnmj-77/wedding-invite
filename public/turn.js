@@ -1,6 +1,6 @@
 (()=>{
  const canvas=document.querySelector('#turn'),ctx=canvas.getContext('2d',{alpha:false});
- const section=document.querySelector('#meeting'),stage=canvas.parentElement;
+ const section=document.querySelector('#meeting');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const count=240,mid=count/2, wrap=n=>(n%count+count)%count;
  const distance=(a,b)=>Math.abs(wrap(a-b+mid)-mid);
@@ -13,115 +13,9 @@
  const cover=new Image();
  cover.onload=()=>{if(shown<0)paint(mid,cover)};
  cover.src='turn/60.webp';
- // Suspended chameli. Project the curled petal surfaces from the camera's
- // current bearing, then soften each bloom according to its distance.
- const buds=[],N=80,S=72,half=S/2;
- const {sin,cos,PI}=Math;
- let lastAngle;
- const layer=document.createElement('div');layer.className='chameli';layer.setAttribute('aria-hidden','true');stage.append(layer);
- const pixels=new Float32Array(S*S*4);
- function bloom(b,yaw){
-   const ca=cos(yaw),sa=sin(yaw),ct=cos(b.pitch),st=sin(b.pitch);
-   pixels.fill(0);
-   const p=b.points;
-   for(let i=0;i<p.length;i+=7){
-     const x=p[i],y=p[i+1]*ct-p[i+2]*st,z=p[i+1]*st+p[i+2]*ct;
-     const zoom=57/(1-.21*(z*ca-x*sa));
-     const u=half+Math.floor((x*ca+z*sa)*zoom),v=half+Math.floor(y*zoom);
-     if(u<0||u>=S||v<0||v>=S)continue;
-     const k=(u+v*S)*4;
-     pixels[k]+=p[i+3];pixels[k+1]+=p[i+4];pixels[k+2]+=p[i+5];pixels[k+3]+=p[i+6];
-   }
-   const d=b.image.data;
-   for(let i=0;i<d.length;i+=4){
-     const a=pixels[i+3];
-     if(!a){d[i+3]=0;continue}
-     d[i]=pixels[i]/a;d[i+1]=pixels[i+1]/a;d[i+2]=pixels[i+2]/a;d[i+3]=Math.min(255,a*134);
-   }
-   b.ctx.putImageData(b.image,0,0)
- }
- function flowers(){
-   if(!buds.length)return;
-   const a=(position-mid)*2*PI/count;
-   if(a===lastAngle)return;lastAngle=a;
-   for(const b of buds){
-     const view=a+b.phase,depth=1-b.radius*cos(view);
-     const x=.5-b.radius*sin(view)*1.13/depth,y=.5+b.height/depth;
-     const size=b.size/depth;
-     const alpha=Math.min(1,Math.max(0,(cos(view)-.16)*2.3));
-     const style=b.node.style;
-     if(!alpha||x< -size||x>1+size){style.visibility='hidden';continue}
-     style.visibility='visible';style.opacity=alpha*(b.radius>.68?.94:1);
-     const yaw=b.yaw-Math.atan2(sin(view),cos(view)-b.radius)*.79;
-     if(b.last===undefined||Math.abs(yaw-b.last)>.19){bloom(b,yaw);b.last=yaw}
-     style.transform='translate3d('+((x-.5)*100)+'%, '+((y-.5)*177.77778)+'%,0) rotate('+(b.roll+sin(view)*.42)+'rad) scale('+(size*S/57)+')';
-   }
- }
- function addFlowers(flower,kind){
-   const src=document.createElement('canvas');src.width=src.height=N;
-   const sc=src.getContext('2d');sc.drawImage(flower,0,0,N,N);
-   const tex=sc.getImageData(0,0,N,N).data,points=[];
-   for(let j=0;j<N;j++)for(let i=0;i<N;i++){
-     const k=(j*N+i)*4,w=tex[k+3]/255;if(w<.04)continue;
-     const x=i/N-(kind==="jasmine"?.455:.5),y=j/N-.496,r=Math.hypot(x,y),theta=Math.atan2(y,x);
-     const z=kind==="mogra"?.32*Math.sqrt(Math.max(0,1-4.65*r*r))-.11+.03*cos(26*r+theta*3):
-        kind==="tuberose"?.22*sin(6*r)*cos(3*theta)+.13*(x+y):
-        .19*sin(5*r)+.075*sin(theta*5+r*4)*r+.13*r*cos(theta-1.2);
-     points.push(x,y,z,w*tex[k],w*tex[k+1],w*tex[k+2],w);
-   }
-   // Rounded mogra, open chameli and swept-back tuberose have distinct relief.
-   const cloud=new Float32Array(points);
-   // Bearing, orbit radius, height, diameter, softness, pitch, yaw, roll.
-   const arrangement={
-    jasmine:[
-     [-.43,.44,-.177,.099,2.4,.34,.12,-.3],
-     [1.68,.51,.155,.145,3.65,-.58,.36,.1],
-     [2.56,.52,-.17,.103,3.2,.58,.3,1.4],
-     [-2.39,.45,.048,.084,2.95,.45,-.49,.7],
-     [-1.34,.53,.15,.126,4.1,-.33,-.31,3.4],
-     [-.66,.745,.079,.166,3.95,.25,-.12,1.08],
-     [2.18,.725,-.099,.156,4.1,-.6,.47,-.85]
-    ],
-    tuberose:[
-     [.118,.735,.057,.181,3.45,-.18,.08,.48],
-     [-1.06,.48,-.178,.087,2.5,.63,.36,-1],
-     [-2.7,.746,-.094,.158,4.25,.26,-.28,2.5],
-     [1.12,.5,-.143,.12,3.3,.47,-.32,2.25],
-     [2.94,.5,.167,.127,3.6,-.4,-.16,-1.78],
-     [-1.9,.704,.048,.167,3.6,-.55,.21,-.83]
-    ],
-    mogra:[
-     [-.34,.55,.115,.129,2.8,-.24,-.17,1.1],
-     [.48,.55,-.13,.085,2.2,.38,-.18,-.6],
-     [.91,.722,.072,.152,4.7,.31,.26,-.24],
-     [1.67,.49,-.181,.091,2.3,-.32,-.16,2.3],
-     [-2.07,.5,-.164,.101,2.7,.17,.24,1.6],
-     [-3.12,.712,.078,.181,4.45,-.26,-.32,1.76]
-    ]
-   }[kind];
-   for(const [phase,radius,height,size,blur,pitch,yaw,roll] of arrangement){
-     const node=document.createElement('canvas');node.width=node.height=S;
-     const ctx=node.getContext('2d');
-     node.style.zIndex=Math.round(radius*100);
-     node.style.filter='brightness('+(kind==='mogra'?1.08:1.2)+') saturate(.78) blur('+blur+'cqw)';
-     layer.append(node);
-     buds.push({node,ctx,points:cloud,image:ctx.createImageData(S,S),phase,radius,height,size,pitch,yaw,roll})
-   }
-   lastAngle=undefined;flowers()
- }
- let budsStarted=false;
- function startBuds(){
-   if(budsStarted)return;
-   budsStarted=true;
- for(const kind of ['jasmine','mogra','tuberose']){
-   const flower=new Image();
-   flower.onload=()=>addFlowers(flower,kind);
-   flower.src='art/'+kind+'.webp';
- }
- }
  const pin=section.querySelector('.turnStage'),wind=section.querySelector('.roseWind');
  const revolutionMs=18000;
- let visible=false,spinTime=null,spinDirection=1,resumeAt=0,paused=false;
+ let visible=false,spinTime=null,spinDirection=1,resumeAt=0;
  pin.style.setProperty('--resolve',1);
  pin.style.setProperty('--light',1);
  for(let i=0;i<6;i++){
@@ -141,7 +35,7 @@
  function mode(){
    if(reduced.matches){still();return}
    canvas.tabIndex=0;canvas.setAttribute('role','slider');
-   canvas.setAttribute('aria-label','Swipe or use arrow keys to rotate. Tap or press Space to pause or resume.');
+   canvas.setAttribute('aria-label','Swipe or use arrow keys to rotate. Hold to pause. Rotation resumes automatically.');
    canvas.setAttribute('aria-valuemin',1);canvas.setAttribute('aria-valuemax',count);
    canvas.setAttribute('aria-valuenow',wrap(shown-mid)+1);
    schedule()
@@ -254,7 +148,6 @@
      active=!sealed&&!document.hidden&&rect.bottom>=-vh*.4&&rect.top<=vh*1.4;
      if(!visible)spinTime=null;
      limit=sealed||document.hidden?0:active?((engaged||visible&&!saveData)?16:4):(rect.bottom>=0&&rect.top<=vh*2.15?(saveData?1:3):0);
-     if(active)startBuds();
      pin.classList.toggle('asleep',!visible);
      loading();
      pump();
@@ -265,7 +158,7 @@
    if(!active)return;
    const dt=lastTime?Math.min(48,now-lastTime):16;
    lastTime=now;
-   if(visible&&!paused&&!drag&&decoded.size){
+   if(visible&&!drag&&decoded.size){
      const elapsed=spinTime===null?0:Math.min(80,now-spinTime);
      spinTime=now;
      const ramp=Math.min(1,Math.max(0,(now-resumeAt)/500));
@@ -281,7 +174,6 @@
      position+=delta;request();
    }
    render();
-   flowers();
  }
  function schedule(){measure=true;request()}
  addEventListener('scroll',schedule,{passive:true});
@@ -290,14 +182,16 @@
  document.addEventListener("unsealed",schedule,{once:true});
  reduced.addEventListener('change',mode);
  mode();
- document.addEventListener('visibilitychange',schedule);
+ function releaseDrag(){
+   if(!drag)return;
+   resumeAt=performance.now()+400;
+   drag=null;spinTime=null;request();
+ }
+ window.addEventListener('blur',releaseDrag);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseDrag();schedule()});
  function set(n){
    if(n!==target)spinDirection=Math.sign(n-target);
-   pin.classList.add('turned');target=n;resumeAt=performance.now()+900;request();
- }
- function toggleSpin(){
-   paused=!paused;spinTime=null;resumeAt=0;
-   pin.classList.add('turned');request();
+   pin.classList.add('turned');target=n;resumeAt=performance.now()+400;request();
  }
  canvas.addEventListener('pointerdown',e=>{
    if(reduced.matches)return;
@@ -317,16 +211,10 @@
    set(drag.start+dx/drag.w*136);
  });
  for(const type of ['pointercancel','lostpointercapture','pointerup'])canvas.addEventListener(type,e=>{
-   if(drag?.id!==e.pointerId)return;
-   if(drag.active)resumeAt=performance.now()+900;
-   else if(type==='pointerup')toggleSpin();
-   drag=null;spinTime=null;request();
+   if(drag?.id===e.pointerId)releaseDrag();
  });
  canvas.addEventListener('keydown',e=>{
    if(reduced.matches)return;
-   if(e.key===' '||e.key==='Enter'){
-     e.preventDefault();if(!e.repeat)toggleSpin();return;
-   }
    const i=Math.round(target);
    const n={ArrowRight:i+1,ArrowLeft:i-1,ArrowUp:i+1,ArrowDown:i-1,Home:mid,End:mid-1}[e.key];
    if(n!==undefined){e.preventDefault();prepare();set(n)}

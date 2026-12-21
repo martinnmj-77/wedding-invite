@@ -6,12 +6,6 @@ addEventListener('scroll',updateMenu,{passive:true});updateMenu();
 menu.onclick=()=>contents.showModal();
 $('.close').onclick=()=>contents.close();
 contents.addEventListener('click',e=>{if(e.target.closest('a')||e.target===contents)contents.close()});
-if('IntersectionObserver' in window){
- const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
- if(entry.isIntersecting){entry.target.classList.remove('wait');observer.unobserve(entry.target)}
- }),{rootMargin:'0px 0px 45px'});
- $$('.reveal').forEach(el=>{el.classList.add('wait');observer.observe(el)});
-}
 const music=$('#music'), score=$('#score');
 let timer;
 function notice(text){clearTimeout(timer);$('#status').textContent=text;timer=setTimeout(()=>$('#status').textContent='',2800)}
@@ -313,3 +307,32 @@ $('#copyInvite').onclick=async()=>{
  try{await navigator.clipboard.writeText(publicLink.value);shareStatus.textContent='Invitation link copied.'}
  catch{publicLink.hidden=false;publicLink.focus();publicLink.select();shareStatus.textContent='Select Copy to save the link.'}
 };
+
+// Reveal text once, leaving gestures, controls and artwork in place.
+if ('IntersectionObserver' in window && !motion.matches && Element.prototype.animate) {
+ const running=new Set();
+ const textObserver=new IntersectionObserver(entries=>{
+   const groups=new Map();
+   for(const {target,isIntersecting} of entries){
+     if(!isIntersecting)continue;
+     textObserver.unobserve(target);
+     if(motion.matches)continue;
+     const parent=target.parentElement;
+     const order=groups.get(parent)||0;
+     groups.set(parent,order+1);
+     const animation=target.animate([
+       {opacity:0,translate:'0 14px'},
+       {opacity:getComputedStyle(target).opacity,translate:'0 0'}
+     ],{duration:650,delay:Math.min(order,3)*75,easing:'cubic-bezier(.2,.7,.25,1)',fill:'backwards'});
+     running.add(animation);
+     animation.onfinish=animation.oncancel=()=>running.delete(animation);
+   }
+ },{rootMargin:'0px 0px -24px 0px'});
+ $$('.letter > :is(h2,p,.clock), #events > h2, #currentFest, .brocade > :is(h3,p), #venue > div > :is(h2,p), #rsvp > :is(h2,.label), .farewell > p, #pondTitle, .pondHelp, .pondPrivacy').forEach(el=>textObserver.observe(el));
+ motion.addEventListener('change',()=>{
+   if(motion.matches){
+     textObserver.disconnect();
+     running.forEach(animation=>animation.cancel());
+   }
+ });
+}
