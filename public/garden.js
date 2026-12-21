@@ -7,8 +7,7 @@
  const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
  const make=(name,host,cls='')=>{const el=document.createElement(name);el.className=cls;host.append(el);return el};
  const between=(a,b)=>a+Math.random()*(b-a);
- const drift=find('.drift'),burstPane=find('.bursts'),river=find('#dusk'),meeting=find('#meeting');
- const left=find('.left-hand'),right=find('.right-hand'),spark=find('.meeting-point'),glow=find('.glint');
+ const drift=find('.drift'),burstPane=find('.bursts'),river=find('#dusk');
  const sky=find('.panorama'),sun=find('.sun'),moon=find('.moon'),lake=find('.horizon');
  const gardens=all('.bouquet'), flowers=[], twoPi=Math.PI*2;
 
@@ -126,36 +125,22 @@
    f.ctx.drawImage(paint(frame,f.ivory),0,0);
  }
 
- let tick=0,previous=0,handPos,skyPos,lit=false;
+ let tick=0,previous=0,skyPos;
  function schedule(){if(!tick)tick=requestAnimationFrame(frame)}
  function frame(now){
    tick=0;
    const h=innerHeight,still=reduced.matches,dt=Math.min(55,Math.max(8,now-previous));previous=now;
    // Read the geometry before any writes. These are unpinned scroll coordinates.
-   const hr=meeting.getBoundingClientRect(),dr=river.getBoundingClientRect();
+   const dr=river.getBoundingClientRect();
    const garlandRects=gardens.map(g=>g.getBoundingClientRect());
-   const goal=still?1:smooth(.74,.035,hr.top/h);
    const dusk=still ? .5 : smooth(.55,-.32,dr.top/h);
    const follow=1-Math.exp(-dt/64);
    function ease(current,target,onscreen){
      if(still||current===undefined||!onscreen||Math.abs(current-target)<.0008)return target;
      return current+(target-current)*follow;
    }
-   const near=hr.bottom>0&&hr.top<h,view=dr.bottom>0&&dr.top<h;
+   const view=dr.bottom>0&&dr.top<h;
    let pending=false;
-   const hands=ease(handPos,goal,near);
-   if(handPos!==hands){
-     handPos=hands;
-     const gap=1-hands;
-     left.style.transform='translate('+(-79.55-38*gap)+'%, '+(-53.3+9*gap)+'%) rotate('+(-5*gap)+'deg)';
-     right.style.transform='translate('+(-4+43*gap)+'%, '+(-35-21*gap)+'%) rotate('+(-7-6*gap)+'deg)';
-     spark.style.opacity=smooth(.90,1,hands);
-     glow.style.opacity=smooth(.25,1,hands);
-     if(hands>.976&&!lit){
-       lit=true;
-       if(near&&!still)requestAnimationFrame(()=>sprinkle(spark,6));
-     }else if(hands<.65)lit=false;
-   }
    const p=ease(skyPos,dusk,view);
    if(skyPos!==p){
      skyPos=p;
@@ -183,7 +168,7 @@
        draw(f,amount);
      }
    });
-   if(hands!==goal||p!==dusk||pending)schedule();
+   if(p!==dusk||pending)schedule();
  }
  addEventListener('scroll',schedule,{passive:true});
  addEventListener('resize',schedule,{passive:true});

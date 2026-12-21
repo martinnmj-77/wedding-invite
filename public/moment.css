@@ -1,4 +1,4 @@
-#meeting{position:relative;padding:0;height:auto;scroll-margin:0;--photo:min(90vw,48svh);--sceneSize:min(100vw,84svh)}
+#meeting{margin-top:clamp(38px,11vw,68px);position:relative;padding:0;height:auto;scroll-margin:0;--photo:min(90vw,48svh);--sceneSize:min(100vw,84svh)}
 #moment{position:absolute;top:25svh;scroll-margin:0}
 .turnStage{height:100svh;position:relative;display:grid;place-items:center;isolation:isolate;overflow:clip;--resolve:0;--light:0}
 .roseLight,.roseWind{position:absolute;pointer-events:none;inset:0}
@@ -11,8 +11,6 @@
 .jharokha .chameli{opacity:calc(.4 * var(--resolve))}
 .goldTrim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mask-image:linear-gradient(black 72%,transparent 96%);filter:drop-shadow(0 1px 1px #5329097a)}
 .crest{position:absolute;width:14%;height:5%;top:-4.3%;left:43%;stroke:#995e21;fill:#fff0ce;pointer-events:none}
-#meeting .encounter{position:absolute;inset:0;pointer-events:none;height:auto;opacity:calc(1 - var(--resolve))}
-.reach{height:calc(var(--sceneSize) * .88);top:9%}
 .roseWind{inset:-20% -12%;opacity:var(--light);mask-image:linear-gradient(transparent 11%,#000 27% 72%,transparent 89%)}
 .roseWind i{position:absolute;width:var(--size);height:calc(1.52 * var(--size));background:radial-gradient(ellipse at top left,#fff1cc,#d37c67 65%,#aa4334);border-radius:80% 12% 75% 20%;animation:waft var(--fall) var(--delay) infinite alternate ease-in-out;opacity:.8}
 .roseWind i:nth-child(3n){filter:blur(2px)}
@@ -26,7 +24,7 @@
  #meeting{height:auto}
  #moment{top:0}
  .turnStage{position:relative;--resolve:1;--light:.55;height:calc(var(--photo) * 1.778 + 90px)}
- #meeting .encounter,.turnCue,.roseWind,.chameli{display:none}
+ .turnCue,.roseWind,.chameli{display:none}
  .jharokha #turn{cursor:auto;touch-action:auto}
 }
 

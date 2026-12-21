@@ -62,7 +62,6 @@
 .foldShape{position:absolute;top:0;left:0;width:100%;height:100%;stroke:none;overflow:visible;pointer-events:none;filter:drop-shadow(0 9px 13px #0005)}
 .foldShape polygon{stroke-width:.7;stroke-linejoin:round}
 .vessel.away,.vessel.away .hull{animation-play-state:paused;opacity:0}
-.vessel .hull{filter:drop-shadow(0px 2px 2px #0009) drop-shadow(0 3px 5px #ffab3933)}
 .vessel.blank{opacity:.89}
 .water{background:#031626}
 #pond{background:linear-gradient(#031325,#040f1f 45%,#031923 85%,#031720)}
@@ -79,8 +78,6 @@
 .pondEnd{position:relative;width:min(100%,580px);margin:-32px auto 0}
 .water .vessel{display:grid;place-items:center;padding:0;width:20%;height:10%;overflow:visible}
 .water .vessel.blank{width:16%;opacity:1}
-.vessel .hull{filter:drop-shadow(0 2px 1px #041625) drop-shadow(0 0 6px #ffb62a) drop-shadow(0 0 11px #ffd25c88)}
-.blank .hull{filter:drop-shadow(0 3px 2px #00172499)}
 .readingPond :is(#music,#menu):not(:focus-visible){translate:0 calc(-100% - 50px - env(safe-area-inset-top));pointer-events:none}
 
 #pondInfo:empty{display:none}
@@ -89,7 +86,7 @@
 .toCover svg{width:20px;height:20px}
 .toCover:is(:focus-visible,:hover){transform:translateY(-3px)}
 
-/* Only boats containing a submitted wish are illuminated. */
-.water .vessel.blank .hull{filter:drop-shadow(0 2px 2px #041625)}
-.water .vessel:not(.blank) .hull{filter:drop-shadow(0 2px 2px #041625) drop-shadow(0 0 5px #ffce76) drop-shadow(0 0 9px #ffd25c66)}
+/* Only the latest wish floated in this page gets a halo. */
+.water .vessel .hull{filter:drop-shadow(0 2px 2px #041625)}
+.water .vessel.just-floated .hull{filter:drop-shadow(0 2px 2px #041625) drop-shadow(0 0 5px #ffce76) drop-shadow(0 0 9px #ffd25c66)}
 .toCover{left:auto;right:max(16px,env(safe-area-inset-right))}

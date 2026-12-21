@@ -12,6 +12,7 @@
  function vessel(id){
    return '<img class="hull" src="art/vessel.webp" alt="" draggable="false" style="transform:scaleX('+(id%2?-1:1)+')">'
  }
+ let myBoatId=null;
  let boats=[],total=0,index=0,opened=0,revision=0,busy=false,visible=false,receipt='',lastDraft='';
  const sea=q('.shimmers');
  for(let i=0;i<28;i++){
@@ -135,6 +136,7 @@
    for(let i=0;i<Math.max(10,boats.length);i++){
      const boat=boats[i],el=document.createElement('button'),[x,y]=slots[i];
      el.className='vessel'+(boat?'':' blank');
+     if(boat && boat.id===myBoatId)el.classList.add('just-floated');
      el.style.cssText='left:'+x+'%;top:'+y+'%;--period:'+(4+i%4)+'s;--lag:-'+i*1.47+'s';
      el.innerHTML=vessel(boat?boat.id:i);
      el.setAttribute('aria-label',boat?(boat.sender?'Read a wish from '+boat.sender:'Read a wish'):'Write a wish on this empty boat');
@@ -204,6 +206,8 @@
      const r=await fetch('/api/boats',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sender:name,anonymous:anonymous.checked,note:msg,receipt}),signal:AbortSignal.timeout(15000)});
      if(!r.ok)throw Error();
      const boat=await r.json();
+     if(boat?.id==null)throw Error();
+     myBoatId=boat.id;
      if(editing)restore();
      boats=[boat,...boats.filter(b=>b.id!==boat.id)].slice(0,12);total++;index=0;render();
      form.reset();lastDraft='';info.textContent='Your wish is on the water.';

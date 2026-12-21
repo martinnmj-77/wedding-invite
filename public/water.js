@@ -235,6 +235,7 @@
    }
    c.restore()
  }
+ const birdScale=1.35;
  function swan(x,y,side,t,tilt){
    const wing=sin(t*1.7)*1.8,nod=tilt*12;
    c.save();c.translate(x,y);c.scale(side,1);
@@ -279,7 +280,7 @@
      oval(xx,yy,(len*.9+1)*(.55+flash),.13+bright*.32,bright>.76?'#ffc664':'#56afa9',.025*sin(phase));
    }
    c.globalAlpha=1;
-   const pairX=200+18*sin(t*.41),pairY=522+5*sin(t*.57),separation=44.8+8.6*(1-cos(t*.67));
+   const pairX=200+9*sin(t*.41),pairY=507+5*sin(t*.57),separation=45*birdScale+6*(1-cos(t*.67));
    // All surface effects share the water plane, including the boats' wakes.
    reflect(t);
    for(const b of hulls){
@@ -291,7 +292,7 @@
    }
    for(const side of [1,-1]){
      const x=pairX-side*separation,y=pairY+side*1.7*sin(t*.67);
-     wake(x,y+3,t+side*2,40);
+     wake(x,y+3*birdScale,t+side*2,40*birdScale);
    }
    plants.forEach(([x,y,s],i)=>wake(x,y+4*s,t+i,17*s));
    for(let j=0;j<45;j++){
@@ -300,15 +301,16 @@
    c.globalAlpha=1;
    for(const side of [1,-1]){
      const x=pairX-side*separation,y=pairY+side*1.7*sin(t*.67);
+     c.save();c.translate(x,y);c.scale(birdScale,birdScale);c.translate(-x,-y);
      oval(x,y+3,34,4,'#0006');
      swan(x,y,side,t+side,.49-.46*cos(t*.67)+.1*sin(t*1.21+side));
      // Mirror the current articulated bird in broken bands under its wake.
-     const k=pond.width/400;mc.drawImage(pond,(x-43)*k,(y-51)*k,86*k,56*k,0,0,172,112);
+     const k=pond.width/400;mc.drawImage(pond,(x-43*birdScale)*k,(y-51*birdScale)*k,86*k*birdScale,56*k*birdScale,0,0,172,112);
      for(let j=0;j<26;j++){
        c.globalAlpha=.39*Math.pow(1-j/26,1.9);
        c.drawImage(mirror,0,(54-j*1.9)*2,172,2.9,x-43+3.5*sin(j*1.53+t*2.4)+1.25*cos(j*5-t),y+6+j*1.39,86,1.24);
      }
-     c.globalAlpha=1;
+     c.restore();
    }
    for(let i=0;i<plants.length;i++){
      const [x,y,s,tilt]=plants[i];
