@@ -308,7 +308,7 @@
      if(Math.abs(dy)>Math.abs(dx)){drag=null;return}
      drag.active=true;prepare();
    }
-   set(drag.start-dx/drag.w*136);
+   set(drag.start+dx/drag.w*136);
  });
  for(const type of ['pointercancel','lostpointercapture','pointerup'])canvas.addEventListener(type,e=>{
    if(drag?.id===e.pointerId)drag=null;
