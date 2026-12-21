@@ -8,7 +8,7 @@
  let engaged=false;
  function loading(){angleStatus.hidden=!active||frames.filter(Boolean).length>=30||busy===0}
  const frames=[],decoded=new Map(),pending=new Set(),packs=new Set();
- let active=false,limit=0,busy=0,shown=-1,drag=null,offset=mid,rotation=0;
+ let active=false,limit=0,busy=0,shown=-1,drag=null;
  let position=mid,target=mid,lastTime=0,raf=0,measure=true,direction=1,speed=1;
  const cover=new Image();
  cover.onload=()=>{if(shown<0)paint(mid,cover)};
@@ -120,15 +120,17 @@
  }
  }
  const pin=section.querySelector('.turnStage'),wind=section.querySelector('.roseWind');
- const clamp=x=>Math.max(0,Math.min(1,x));
- const ease=x=>{const t=clamp(x);return t*t*(3-2*t)};
+ const revolutionMs=18000;
+ let visible=false,spinTime=null,spinDirection=1,resumeAt=0,paused=false;
+ pin.style.setProperty('--resolve',1);
+ pin.style.setProperty('--light',1);
  for(let i=0;i<6;i++){
    const petal=document.createElement('i');
    petal.style.cssText='left:'+(i*37%99)+'%;top:'+(i*61%96)+'%;--size:'+(7+i%6*2)+'px;--delay:-'+(i*.89)+'s;--fall:'+(6+i%7)+'s';
    wind.append(petal);
  }
  function still(){
-   drag=null;active=false;limit=0;position=target=offset=mid;rotation=0;
+   drag=null;active=false;limit=0;position=target=mid;spinTime=null;
    decoded.forEach((_,i)=>release(i));
    canvas.tabIndex=-1;canvas.setAttribute('role','img');
    canvas.setAttribute('aria-label','Aarohi and Kabir touching foreheads beneath falling flowers');
@@ -139,21 +141,10 @@
  function mode(){
    if(reduced.matches){still();return}
    canvas.tabIndex=0;canvas.setAttribute('role','slider');
-   canvas.setAttribute('aria-label','Rotate around the couple by swiping sideways or using the arrow keys');
+   canvas.setAttribute('aria-label','Swipe or use arrow keys to rotate. Tap or press Space to pause or resume.');
    canvas.setAttribute('aria-valuemin',1);canvas.setAttribute('aria-valuemax',count);
    canvas.setAttribute('aria-valuenow',wrap(shown-mid)+1);
    schedule()
- }
- function compose(rect){
-   const h=pin.offsetHeight,travel=Math.max(1,rect.height-h);
-   const p=0,entry=ease((.9-rect.top/h)/.6);
-   const reveal=ease((.9-rect.top/h)/.65);
-   const warmth=entry*(1-ease((p-.82)/.23));
-   pin.style.setProperty('--light',warmth);
-   pin.style.setProperty('--resolve',reveal);
-   wind.style.transform='translate3d('+(-rect.top*.035)+'px,'+(rect.top*.18)+'px,0) rotate('+(-rect.top*.005)+'deg)';
-   
-   return p
  }
  function paint(i,img){
    ctx.drawImage(img,0,0,canvas.width,canvas.height);
@@ -257,15 +248,14 @@
    if(measure){
      measure=false;
      const rect=section.getBoundingClientRect(),vh=innerHeight;
-     const progress=rect.bottom>=0&&rect.top<=vh?compose(rect):rect.top>0?0:1;
-     rotation=0;
-     if(drag?.active)offset=target-rotation;
-     else target=offset+rotation;
-     active=rect.bottom>=-vh*.4&&rect.top<=vh*1.4;
+     // Scrolling only gates loading and playback. The angle comes from elapsed time.
      const sealed=document.documentElement.classList.contains("sealed");
-     limit=sealed?0:active?(engaged?16:4):(rect.bottom>=0&&rect.top<=vh*2.15?(saveData?1:3):0);
-     if(active&&!sealed)startBuds();
-     pin.classList.toggle('asleep',!active);
+     visible=!sealed&&!document.hidden&&rect.bottom>0&&rect.top<vh;
+     active=!sealed&&!document.hidden&&rect.bottom>=-vh*.4&&rect.top<=vh*1.4;
+     if(!visible)spinTime=null;
+     limit=sealed||document.hidden?0:active?((engaged||visible&&!saveData)?16:4):(rect.bottom>=0&&rect.top<=vh*2.15?(saveData?1:3):0);
+     if(active)startBuds();
+     pin.classList.toggle('asleep',!visible);
      loading();
      pump();
      if(!active){
@@ -275,6 +265,14 @@
    if(!active)return;
    const dt=lastTime?Math.min(48,now-lastTime):16;
    lastTime=now;
+   if(visible&&!paused&&!drag&&decoded.size){
+     const elapsed=spinTime===null?0:Math.min(80,now-spinTime);
+     spinTime=now;
+     const ramp=Math.min(1,Math.max(0,(now-resumeAt)/500));
+     target+=spinDirection*count*elapsed*ramp/revolutionMs;
+     direction=spinDirection;
+     request();
+   }else spinTime=null;
    const gap=target-position;
    const delta=gap*(1-Math.exp(-dt/(drag?.active?12:24)));
    if(Math.abs(gap)<.28||reduced.matches){position=target;lastTime=0;speed=1}
@@ -292,7 +290,15 @@
  document.addEventListener("unsealed",schedule,{once:true});
  reduced.addEventListener('change',mode);
  mode();
- function set(n){pin.classList.add('turned');target=n;offset=n-rotation;request()}
+ document.addEventListener('visibilitychange',schedule);
+ function set(n){
+   if(n!==target)spinDirection=Math.sign(n-target);
+   pin.classList.add('turned');target=n;resumeAt=performance.now()+900;request();
+ }
+ function toggleSpin(){
+   paused=!paused;spinTime=null;resumeAt=0;
+   pin.classList.add('turned');request();
+ }
  canvas.addEventListener('pointerdown',e=>{
    if(reduced.matches)return;
    if(!e.isPrimary||drag||e.button!==0)return;
@@ -305,16 +311,22 @@
    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
    if(!drag.active){
      if(Math.max(Math.abs(dx),Math.abs(dy))<5)return;
-     if(Math.abs(dy)>Math.abs(dx)){drag=null;return}
+     if(Math.abs(dy)>Math.abs(dx)){drag=null;request();return}
      drag.active=true;prepare();
    }
    set(drag.start+dx/drag.w*136);
  });
  for(const type of ['pointercancel','lostpointercapture','pointerup'])canvas.addEventListener(type,e=>{
-   if(drag?.id===e.pointerId)drag=null;
+   if(drag?.id!==e.pointerId)return;
+   if(drag.active)resumeAt=performance.now()+900;
+   else if(type==='pointerup')toggleSpin();
+   drag=null;spinTime=null;request();
  });
  canvas.addEventListener('keydown',e=>{
    if(reduced.matches)return;
+   if(e.key===' '||e.key==='Enter'){
+     e.preventDefault();if(!e.repeat)toggleSpin();return;
+   }
    const i=Math.round(target);
    const n={ArrowRight:i+1,ArrowLeft:i-1,ArrowUp:i+1,ArrowDown:i-1,Home:mid,End:mid-1}[e.key];
    if(n!==undefined){e.preventDefault();prepare();set(n)}
