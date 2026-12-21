@@ -88,3 +88,8 @@
 .toCover{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;position:absolute;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:2;color:#ffdfa3;border:1px solid #d9ae6b;background:radial-gradient(circle at 30% 15%,#28504c,#071e29 75%);box-shadow:inset 0 0 0 3px #092633,inset 0 0 0 4px #c8a26554,0 4px 14px #0004;transition:transform .25s}
 .toCover svg{width:20px;height:20px}
 .toCover:is(:focus-visible,:hover){transform:translateY(-3px)}
+
+/* Only boats containing a submitted wish are illuminated. */
+.water .vessel.blank .hull{filter:drop-shadow(0 2px 2px #041625)}
+.water .vessel:not(.blank) .hull{filter:drop-shadow(0 2px 2px #041625) drop-shadow(0 0 5px #ffce76) drop-shadow(0 0 9px #ffd25c66)}
+.toCover{left:auto;right:max(16px,env(safe-area-inset-right))}
