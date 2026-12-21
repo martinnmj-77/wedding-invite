@@ -12,15 +12,15 @@
  const sky=find('.panorama'),sun=find('.sun'),moon=find('.moon'),lake=find('.horizon');
  const gardens=all('.bouquet'), flowers=[], twoPi=Math.PI*2;
 
- for(let j=0;j<23;j++){
+ for(let j=0;j<10;j++){
    const fall=make('i',drift);
    const margin=between(1,22),edge=j%2;
    fall.style.cssText='left:'+(edge?100-margin:margin)+'%;--w:'+between(7,15)+'px;--sway:'+between(-7,7)+'vw;--flip:'+between(2.5,5)+'s;--speed:'+between(9,17)+'s;--lag:-'+between(0,20)+'s;';
    make('b',fall);
  }
- for(const [field,top,bottom] of [['.stars',10,35],['.ripples',71,95]]){
+ for(const [field,top,bottom] of [['.stars',10,35]]){
    const parent=find(field);
-   for(let i=0;i<48;i++){
+   for(let i=0;i<18;i++){
      const grain=make('i',parent);
      grain.style.cssText='left:'+between(0,99)+'%;top:'+between(top,bottom)+'%;animation-delay:-'+between(0,5)+'s;animation-duration:'+between(1,3.4)+'s';
    }
@@ -43,18 +43,8 @@
    const r=el.getBoundingClientRect();
    if(r.bottom>0&&r.top<innerHeight)scatter(r.left+r.width/2,r.top+r.height/2,n);
  }
- // Light ripples on the lake are centred on the guest’s tap.
- lake.addEventListener('click',e=>{
-   if(reduced.matches)return;
-   const b=lake.getBoundingClientRect();
-   for(let i=0;i<3;i++){
-     const ripple=make('div',lake,'water-ring');
-     ripple.style.left=(e.clientX-b.left)+'px';ripple.style.top=(e.clientY-b.top)+'px';
-     ripple.animate([{transform:'scale(.1)',opacity:0},{transform:'scale(.32)',opacity:.9,offset:.23},{transform:'scale(1.45)',opacity:0}],{duration:1550,delay:i*210}).onfinish=()=>ripple.remove();
-   }
- });
  find('#pull').addEventListener('click',()=>{if(find('#pull').ariaExpanded==='true')sprinkle(find('.cord'),7)});
- meeting.addEventListener('click',e=>scatter(e.clientX,e.clientY,14));
+
 
  // Petals unfurl in three rings. Their tips and widths open separately;
  // each thread follows a curve from the dark throat to the centre of the rim.
@@ -163,7 +153,7 @@
      glow.style.opacity=smooth(.25,1,hands);
      if(hands>.976&&!lit){
        lit=true;
-       if(near&&!still)requestAnimationFrame(()=>sprinkle(spark,20));
+       if(near&&!still)requestAnimationFrame(()=>sprinkle(spark,6));
      }else if(hands<.65)lit=false;
    }
    const p=ease(skyPos,dusk,view);
