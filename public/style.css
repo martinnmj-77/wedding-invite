@@ -370,3 +370,7 @@ html.sealed body{position:fixed;inset:0;width:100%}
  #cover{--overlap:7vw;--fringe:64vw}
  #invitation{padding-top:max(92px,27vw)}
 }
+
+/* Polished gold scroll hardware, with engraved collars and specular highlights. */
+.rod{height:18px;background:linear-gradient(90deg,#6f350e 0%,#f6d37d 1%,#a76a24 2%,transparent 4% 96%,#a76a24 98%,#f6d37d 99%,#6f350e),repeating-linear-gradient(90deg,#fff8d015 0 1px,transparent 1px 3px),linear-gradient(180deg,#815018 0%,#dca74a 10%,#fff4bf 25%,#f8d77a 36%,#c58a32 54%,#89501b 77%,#e4b65c 91%,#794212 100%);box-shadow:0 4px 7px #80532345,inset 0 1px 1px #fff4c9,inset 0 -1px 2px #67320d}
+.rod:before,.rod:after{height:28px;width:29px;background:repeating-linear-gradient(90deg,transparent 0 4px,#75400e55 4px 5px,#fff0b588 5px 6px),linear-gradient(180deg,#85501a,#ffe5a0 23%,#c48b34 50%,#75410e 79%,#e9bd64 94%,#79420e)}
